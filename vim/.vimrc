@@ -79,41 +79,6 @@ nnoremap <c-l> <Esc><c-w>l
 
 
 " ==========
-" QuickFix
-" ==========
-
-" General setup for different languages
-
-let g:c_compiler = "gcc"
-let g:cpp_compiler = "g++"
-
-function! SetCompilerPrg()
-    if &filetype ==# 'c'
-        execute "setlocal makeprg=" . g:c_compiler . "\\ %\\ -o\\ %:r"
-    elseif &filetype ==# 'cpp'
-        execute "setlocal makeprg=" . g:cpp_compiler . "\\ %\\ -o\\ %:r"
-    elseif &filetype ==# 'cu'
-        execute "setlocal makeprg=nvcc\\ %\\ -o\\ %:r"
-    elseif &filetype ==# 'python'
-        execute "setlocal makeprg=python\\ %"
-		" TODO: python error format
-
-    endif
-endfunction
-
-" Commands to switch compilers
-command! UseGCC   let g:c_compiler="gcc"   | let g:cpp_compiler="g++"   | call SetCompilerPrg()
-command! UseClang let g:c_compiler="clang" | let g:cpp_compiler="clang++" | call SetCompilerPrg()
-command! UseHIP   let g:c_compiler="hipcc" | let g:cpp_compiler="hipcc" | call SetCompilerPrg()
-
-autocmd FileType c,cpp,cu,python call SetCompilerPrg()
-
-" Navigate between QuickFix items
-nnoremap <right> :cnext<cr>
-nnoremap <left> :cprev<cr>
-
-
-" ==========
 " Movement keys 
 " ==========
 
